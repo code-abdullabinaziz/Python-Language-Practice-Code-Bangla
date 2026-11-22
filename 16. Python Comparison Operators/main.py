@@ -2,13 +2,13 @@
 তুলনা অপারেটর দুটি মান/ভেরিয়েবলের মধ্যে তুলনা করে এবং একটি বুলিয়ান ফলাফল প্রদান করে: True যেমন `true` বা False`false`। 
 
 
-অপারেটর	        নাম	                              কাজ	                                 উদাহরণ (x=5, y=3)
+অপারেটর	       নাম	                                কাজ	                                 উদাহরণ (x=5, y=3)
 >	               বড় (Greater Than)	                বামের মান ডানের চেয়ে বড় কিনা	         x > y → True
-<	               ছোট (Less Than)	                  বামের মান ডানের চেয়ে ছোট কিনা	         x < y → False
->=	             বড় বা সমান (Greater or Equal)	    বামের মান ডানের চেয়ে বড় বা সমান কিনা	 x >= y → True
-<=	             ছোট বা সমান (Less or Equal)	      বামের মান ডানের চেয়ে ছোট বা সমান কিনা	 x <= y → False
-==	             সমান (Equal)	                      দুটি মান সমান কিনা চেক করে	           x == y → False
-!=	             অসমান (Not Equal)	                দুটি মান অসমান কিনা চেক করে	         x != y → True
+<	               ছোট (Less Than)	                    বামের মান ডানের চেয়ে ছোট কিনা	         x < y → False
+>=	               বড় বা সমান (Greater or Equal)	    বামের মান ডানের চেয়ে বড় বা সমান কিনা	 x >= y → True
+<=	               ছোট বা সমান (Less or Equal)	        বামের মান ডানের চেয়ে ছোট বা সমান কিনা	 x <= y → False
+==	               সমান (Equal)	                        দুটি মান সমান কিনা চেক করে	             x == y → False
+!=	               অসমান (Not Equal)	                দুটি মান অসমান কিনা চেক করে	         x != y → True
 
 
 বড় অপারেটর (>) Greater than
@@ -441,7 +441,8 @@ Data Type Comparison Output: False
 
 
 # ৩.
-print("Python" > "python") output False কারণ হলো: পাইথনে বড় হাতের অক্ষর (Uppercase) এবং ছোট হাতের অক্ষর (Lowercase) এক নয়। পাইথনের কাছে বড় হাতের অক্ষর ছোট হাতের অক্ষরের চেয়ে সংখ্যাগতভাবে ছোট।
+print("Python" > "python") output False কারণ হলো: পাইথনে বড় হাতের অক্ষর (Uppercase) এবং ছোট হাতের অক্ষর
+(Lowercase) এক নয়। পাইথনের কাছে বড় হাতের অক্ষর ছোট হাতের অক্ষরের চেয়ে সংখ্যাগতভাবে ছোট।
 
 
 # Variables declaration
@@ -580,8 +581,10 @@ print(isinstance(x, (int, float)))  # True
 পাইথনে চেইন কম্প্যারিজন শুধু সংখ্যার জন্য নয়, যেকোনো তুলনাযোগ্য ডেটার জন্য কাজ করে:
 
 # স্ট্রিং চেইন
+
 print("apple" < "banana" < "cherry")  # True
-এটিও একটি Chained Comparison (তুলনার শিকল)। এটি ব্যাকগ্রাউন্ডে দুটি তুলনাকে and দিয়ে যুক্ত করে কাজ করে: ("apple" < "banana") and ("banana" < "cherry")।
+এটিও একটি Chained Comparison (তুলনার শিকল)। এটি ব্যাকগ্রাউন্ডে দুটি তুলনাকে 
+and দিয়ে যুক্ত করে কাজ করে: ("apple" < "banana") and ("banana" < "cherry")।
 
 # Variables declaration
 str1 = "apple"
@@ -681,10 +684,15 @@ print(all(x > 0 for x in [1, -2, 3]))  # ?
 
 
 মৌলিক	==, !=, >, <, >=, <=	মান তুলনা
-আইডেন্টিটি	is, is not	অবজেক্ট আইডেন্টিটি
+
+আইডেন্টিটি	is, is not	অবজেক্ট আইডেন্টিট
+ি
 সদস্যতা	in, not in	কন্টেইনারে সদস্যতা
+
 বুলিয়ান	and, or, not	লজিক্যাল অপারেটর
+
 টাইপ	isinstance(), type()	টাইপ চেক
+
 কাস্টম	__eq__, __lt__ ইত্যাদি	ক্লাসে কাস্টম তুলনা
 
 
@@ -707,3 +715,39 @@ print(all(x > 0 for x in [1, -2, 3]))  # ?
 ✅ ফ্লোটিং পয়েন্ট তুলনা (math.isclose())
 
 ✅ চেইন কম্প্যারিজনের বিশেষ ব্যবহার
+
+
+
+print(8 > "6") কেন error দেয় এখানে Python একটি TypeError দেবে, কারণ সংখ্যা ও string সরাসরি তুলনা করা যায় না।
+
+8 একটি integer (সংখ্যা)
+
+"6" একটি string (টেক্সট, quotes এর ভেতরে)
+
+Python int ও str সরাসরি তুলনা করতে পারে না, তাই:
+
+TypeError: '>' not supported between instances of 'int' and 'str'
+String তুলনা কীভাবে কাজ করে
+
+দুটো string তুলনা করলে Python বাঁ দিক থেকে অক্ষর ধরে ধরে দেখে:
+
+python
+print("apple" < "banana")   # True ('a' < 'b')
+print("10" < "9")           # True ('1' < '9', সংখ্যা হিসেবে নয়)
+print("10" < "9" and 10 < 9)  # উদাহরণ: প্রথম অংশ True, দ্বিতীয় অংশ False
+
+লক্ষ্য করুন "10" < "9" সংখ্যা হিসেবে False হওয়ার কথা, কিন্তু string হিসেবে True।
+
+Convert করে সঠিক তুলনা
+python
+print(8 > int("6"))      # True
+print(int("10") < int("9"))  # False
+Dry run অনুশীলন
+
+নিচের output আগে অনুমান করুন:
+
+python
+print("100" > "20")
+print(100 > 20)
+
+উত্তর: প্রথমটি False (কারণ "1" < "2"), দ্বিতীয়টি True।
