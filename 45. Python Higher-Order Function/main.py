@@ -18,7 +18,7 @@
 
 ৩. বিল্ট-ইন মেথডগুলোতে এর প্রচুর ব্যবহার রয়েছে:
 
-আপনি হয়তো খেয়াল না করেই ইতিমধ্যে পাইথনে কলব্যাক ব্যবহার করে ফেলেছেন!
+
 যেমন পাইথনের map(), filter() কিংবা sorted() ফাংশনের ভেতরে যখন আমরা অন্য কোনো ফাংশন পাস করে দিই, সেটিও কিন্তু একধরনের কলব্যাক ফাংশন।
 
 উদাহরণস্বরূপ:
@@ -157,4 +157,64 @@ get_user(greet)
 
 
 
+def show_message(user):
+  print(f"Welcome {user} your account creation was successfull.")
 
+def create_account(user_name, callback):
+  print(f"Processing database for: {user_name}")
+  callback(user_name)
+  
+create_account("Abdullah", show_message)
+
+
+create_account("Abdullah", show_message) কল হওয়া:
+
+user_name প্যারামিটারে গেল "Abdullah"।
+
+callback প্যারামিটারে গেল show_message ফাংশনটি।
+
+প্রথম print লাইন:Processing database for: Abdullah প্রিন্ট হলো।
+
+callback(user_name) চালানো:
+
+যেহেতু callback মানে এখন show_message এবং user_name-এর মান "Abdullah", তাই ভেতরে আসলে show_message("Abdullah") কল হলো।
+
+show_message রান হওয়া:user প্যারামিটারে "Abdullah" ঢুকে f-string দিয়ে প্রিন্ট করল:Welcome Abdullah your account creation was successfull.
+
+
+
+
+( def send_welcome_email(user):
+  print(f"Email sent to {user}")
+
+create_account("Abdullah", show_message)
+create_account("Abdullah", send_welcome_email) )
+
+
+
+
+
+
+def add_cash_back(total_bil):
+  saving = 50
+  print(f'Orginal Bill: {total_bil} Tk')
+  print(f'Cashback applied! you saved {saving} Tk')
+  
+def process_payment(item_price, qty, callback):
+  amount = item_price * qty
+  callback(amount)
+  
+process_payment(200, 3, add_cash_back)
+
+
+
+
+
+def mark_present(student_name):
+  print(f'Status: {student_name} is present day.')
+
+def check_attendance(id, name, callback):
+  print(f'Checking database for id: {id}...')
+  callback(name)
+  
+check_attendance(101, "Abdullah", mark_present)
