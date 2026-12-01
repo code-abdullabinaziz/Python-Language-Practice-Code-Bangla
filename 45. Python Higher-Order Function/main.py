@@ -123,3 +123,37 @@ Callback Function: print_result (কারণ এটাকে আর্গুম
 
 পাইথনের নামকরণের সাধারণ নিয়ম (PEP 8) অনুযায়ী ফাংশনের নাম ছোট হাতের অক্ষরে আন্ডারস্কোর দিয়ে লিখলে বেশি ভালো হয়
 (যেমন add_number), তবে add_Number লিখলেও কোড চলতে কোনো সমস্যা নেই।
+
+
+
+
+
+
+def print_output(data):
+  print(f"Calculated value: {data}" )
+
+def do_math(a, b, callback):
+  result = a * b
+  callback(result)
+  
+do_math(5, 5, print_output)
+
+
+
+
+
+
+def greet(result):
+  print("Hello", result)
+  
+def get_user(cb):
+  names = "Abdullah"
+  cb(names)
+  
+get_user(greet)
+
+
+
+
+
+
