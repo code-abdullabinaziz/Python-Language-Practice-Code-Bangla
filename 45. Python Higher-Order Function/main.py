@@ -218,3 +218,39 @@ def check_attendance(id, name, callback):
   callback(name)
   
 check_attendance(101, "Abdullah", mark_present)
+
+
+
+
+def serve_to_customer(drink):
+  print(f"☕ Here is your {drink}, enjoy!")
+
+def send_by_rider(drink):
+  print(f"🛵 {drink} has been handed over to the rider.")
+
+def make_drink(drink_name, delivery_method): 
+  print(f"1. Preparing {drink_name}...")
+  delivery_method(drink_name)
+
+make_drink("Coffee", serve_to_customer)
+make_drink("Milk Tea", send_by_rider)
+
+
+
+
+
+def apply_ten_percent_discount(amount):
+    discount = amount * 0.10
+    final_amount = amount - discount
+    print(f"🎉 Final bill after 10% discount: {final_amount} TK.")
+
+# 2. Main Function (calculates total bill amount)
+def calculate_total(price, quantity, discount_calculator):
+    total = price * quantity
+    print(f"Total bill: {total} TK.")
+    
+    # Calculation finished, calling the discount function with total bill
+    discount_calculator(total)
+
+# Calling the function (Product price: 100 TK, Quantity: 3)
+calculate_total(100, 3, apply_ten_percent_discount)
