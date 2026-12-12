@@ -31,8 +31,27 @@ print(new_list)
 append(): এটি দিয়ে আস্ত একটি লিস্টকে অন্য লিস্টের ভেতরে আরেকটি আইটেম (Nested List) হিসেবে ঢুকানো যায়। 
 যেমন: nums.append([4, 5]) করলে রেজাল্ট আসত [1, 2, 3, [4, 5]]।
 
+
+nums = [1, 2, 3]
+
+new = nums.append([4, 5, 6])
+
+print(new) None
+
+print(nums) [1, 2, 3, [4, 5, 6]]
+
+
 extend(): এটি সরাসরি মূল লিস্টের সাথেই নতুন উপাদানগুলো জুড়ে দেয় (নতুন কোনো লিস্ট তৈরি করে না)।
 যেমন: nums.extend([4, 5]) করলে nums নিজেই পরিবর্তিত হয়ে [1, 2, 3, 4, 5] হয়ে যেত।
+
+
+nums = [1, 2, 3]
+
+new = nums.extend([4, 5, 6])
+
+print(new) None
+
+print(nums) [1, 2, 3, 4, 5, 6]
 
 
 
@@ -50,6 +69,15 @@ print(unique_fruits)
 # সম্ভাব্য আউটপুট: ['apple', 'banana', 'mango'] (ক্রম বদলে যেতে পারে) (অর্ডার জরুরি না হলে)
 
 
+fruits = ['apple', 'banana', 'mango', 'cherry', 'apple']
+
+unique = list(set(fruits))
+
+print(fruits)
+
+print(unique)
+
+
 
 dict.fromkeys() ব্যবহার করে (অর্ডার বজায় রেখে সবচেয়ে সেরা উপায়)
 পাইথন ৩.৭+ ভার্সন থেকে ডিকশনারি আইটেমের ক্রমানুসার (order) বজায় রাখে। এটি অত্যন্ত দ্রুত কাজ করে:
@@ -59,6 +87,16 @@ unique_fruits = list(dict.fromkeys(fruits))
 
 print(unique_fruits)
 # Output: ['apple', 'banana', 'mango']
+
+
+
+fruits = ['apple', 'banana', 'mango', 'cherry', 'apple']
+
+unique = list(dict.fromkeys(fruits))
+
+print(fruits)
+
+print(unique)
 
 
 
@@ -73,6 +111,22 @@ for fruit in fruits:
         unique_fruits.append(fruit)
 
 print(unique_fruits)
+
+
+
+fruits = ['apple', 'banana', 'mango', 'cherry', 'apple']
+
+unique = []
+
+for fruit in fruits:
+  if fruit not in unique:
+    unique.append(fruit)
+
+print(fruits)
+
+print(unique)
+
+
 
 
 🔍 লাইন বাই লাইন ডাই রান ও ব্যাখ্যা:
@@ -3126,4 +3180,5 @@ print(apple_count)
 
 • copy(): বর্তমান লিস্টটির একটি শ্যালো কপি (shallow copy) তৈরি করে নতুন আরেকটি লিস্ট রিটার্ন করে।
 	• উদাহরণ: new_list = my_list.copy()
+
 
