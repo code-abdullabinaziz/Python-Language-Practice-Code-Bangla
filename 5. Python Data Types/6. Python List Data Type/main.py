@@ -112,6 +112,7 @@ for fruit in fruits:
 
 print(unique_fruits)
 
+if fruit not in unique_fruits:—এর মানে হলো: unique_fruits লিস্টটির ভেতরে fruit-এর মানটি যদি আগে থেকে না থাকে (তবে if-এর ভেতরের কোডটি চলবে)।
 
 
 fruits = ['apple', 'banana', 'mango', 'cherry', 'apple']
@@ -485,6 +486,25 @@ print(msg[::-1])  # Output: repoleveD dnekcaB
 Space গনা হয়: স্ট্রিংয়ের মাঝখানে স্পেস থাকলে সেটিও ১টি ইনডেক্স/অক্ষর হিসেবে গণ্য হবে (যেমন: "Py thon"-এ স্পেসটি 2 নম্বর ইনডেক্স)।
 
 
+
+msg = "Abdullah Aziz"
+
+new = msg[0:8]
+
+print(new)
+
+
+
+
+new = msg[0:8]
+
+
+new = msg[::-1]
+
+print(new)
+
+
+
 msg = "Backend Developer"
 
 kk = msg.index('D')
@@ -502,6 +522,7 @@ str মতোই লিস্টের প্রতিটি উপাদান�
 
 fruits = ["apple", "banana", "mango", "orange"]
 #           0         1         2         3
+
 
 ইন্ডেক্স নম্বর দিয়ে সরাসরি উপাদানগুলো বের করাকে (যাকে বলা হয় সাবস্ক্রিপ্ট বা স্কয়ার ব্র্যাকেট নোটেশন)।
 
