@@ -75,6 +75,93 @@ Task finished successfully.
 
 
 
+
+def details_print(my_details):
+  print(my_details)
+  
+  
+def details(name, age, callback):
+  name = "Abdullah"
+  age = 30
+  result = f'{name} {age}'
+  callback(result)
+  
+details("", 0, details_print)
+
+
+def details_print(my_details):
+    print(my_details)
+
+def details(name, age, callback):
+    result = f"{name} {age}"
+    callback(result)
+
+details("Abdullah", 30, details_print)
+
+
+
+
+
+def details_print(my_details):
+  print(my_details)
+  
+  
+def details(callback):
+  name = "Abdullah"
+  age = 30
+  height = 5.25
+  callback(f'My name is: {name}')
+  callback(f"My age is: {age}")
+  callback(f"My height is: {height:.1f}")
+
+  
+details(details_print)
+  
+
+
+
+
+def details_print(label, value):
+  print(f"{label} {value}")
+  
+  
+def details(callback):
+  name = "Abdullah Aziz"
+  age = 30
+  height = 5.22
+  
+  callback("Name:", name)
+  callback("Age:", 30)
+  callback("Height: ", f"{height:.1f}")
+  
+details(details_print)
+  
+
+
+
+def double_value(result):
+  print(f'The value is: {result}')
+
+def calculate(number, callback):
+  double = number * 2
+  callback(double)
+  
+calculate(5, double_value)
+
+
+def double_value(result):
+  print(f'The value is: {result}')
+
+def calculate(number, callback):
+  callback(number * 2)
+calculate(5, double_value)
+
+
+
+
+    
+
+
 def my_intro(result):
   print(f"Result is: {result}")
 
