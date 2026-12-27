@@ -74,6 +74,47 @@ num2 = float(input("Enter second number: "))  # ধরুন 5 বা 5.2
 result = num1 + num2
 print(f"The result is: {result:g}")
 
+Python-এর f-string-এ {result:g}-এর g মানে হলো general format।
+
+এটি সংখ্যার মান দেখে নিজে থেকেই সবচেয়ে পরিষ্কারভাবে প্রিন্ট করার সিদ্ধান্ত নেয়:
+
+পূর্ণসংখ্যা হলে .0 বাদ দেয়: 10.0 → 10
+
+দশমিক হলে শেষের অপ্রয়োজনীয় শূন্য বাদ দেয়: 5.50 → 5.5
+
+খুব বড় বা খুব ছোট সংখ্যা হলে scientific notation ব্যবহার করে: যেমন 1000000.0 → 1e+06 (ডিফল্টভাবে মোট 6টি significant digit রাখে)।
+
+
+print(f"{10.0:g}")       # 10
+print(f"{5.50:g}")       # 5.5
+print(f"{1234567.0:g}")  # 1.23457e+06
+
+ছোট্ট সতর্কতা
+
+g ডিফল্টভাবে ৬টি গুরুত্বপূর্ণ অঙ্ক (significant digits) রাখে—তাই বড় সংখ্যায় (যেমন 1234567.0) সেটি 1.23457e+06 করে দেয়।
+বেশি অঙ্ক রাখতে চাইলে :.10g বা :.15g দিতে পারেন, যেমন: print(f"{result:.15g}")।
+
+খাতায় নোট করার এক লাইন:
+f-string-এ :g (general format) অপ্রয়োজনীয় .0 ও শেষের শূন্য ছেঁটে দেয়, আর সংখ্যা খুব বড়/ছোট হলে scientific notation-এ দেখায়।
+
+
+দশমিক বিন্দু (.) বাদে মোট অঙ্ক (significant digits) দেখায়, ডটসহ নয়।
+
+:.3g মানে হলো মোট ৩টি গুরুত্বপূর্ণ অঙ্ক রাখবে, আর :.4g মানে মোট ৪টি গুরুত্বপূর্ণ অঙ্ক রাখবে।
+
+
+num = 12.3456
+
+print(f"{num:.3g}")  # 12.3   (মোট অঙ্ক ৩টি: 1, 2, 3)
+print(f"{num:.4g}")  # 12.35  (মোট অঙ্ক ৪টি: 1, 2, 3, 5 — রাউন্ড হয়ে)
+
+
+:.3f → দশমিকের পর কয়টি ঘর থাকবে (যেমন 12.3456 → 12.346)।
+
+:.3g → পুরো সংখ্যায় (ডট ও শুরুর শূন্য বাদে) মোট কয়টি গুরুত্বপূর্ণ অঙ্ক থাকবে (যেমন 12.3456 → 12.3)।
+
+
+
 
 try:
     num1 = float(input("Enter first number: "))
@@ -82,6 +123,134 @@ try:
     print(f"The result is: {result:g}")
 except ValueError:
     print("Please enter valid numbers only!")
+
+এই কোডটির কাজ হলো ইউজার থেকে দুটি সংখ্যা (পূর্ণসংখ্যা বা দশমিক) নিয়ে যোগ করা এবং 
+পরিষ্কারভাবে দেখানো—আর যদি কেউ সংখ্যা না লিখে ভুল কিছু (যেমন abc) দেয়, 
+তাহলে লাল এরর দিয়ে প্রোগ্রাম ক্র্যাশ না করে সুন্দর একটি সতর্কবার্তা দেখানো।
+
+try: ব্লক (নিরাপদ চেষ্টা):
+
+num1 = float(input(...)) ও num2 = float(input(...)) — ইনপুট দুটোকে float-এ রূপান্তর করে।
+
+result = num1 + num2 — যোগফল বের করে।
+
+print(f"The result is: {result:g}") — অপ্রয়োজনীয় .0 বা শেষের শূন্য ছেঁটে সাধারণ ফরম্যাটে আউটপুট দেখায়।
+
+except ValueError: ব্লক (এরর ধরা):
+
+float() যখন ইনপুটকে সংখ্যায় বদলাতে পারে না (যেমন "abc" বা ফাঁকা ইনপুট), তখন ValueError তৈরি হয়।
+
+প্রোগ্রাম মাঝপথে বন্ধ না হয়ে সরাসরি except-এ ঢুকে প্রিন্ট করে: Please enter valid numbers only!
+
+
+সঠিক ইনপুট: 4 আর 6 → result = 10.0 → আউটপুট: The result is: 10
+
+দশমিক ইনপুট: 3.5 আর 2 → result = 5.5 → আউটপুট: The result is: 5.5
+
+ভুল ইনপুট: abc → ValueError → আউটপুট: Please enter valid numbers only!
+
+
+
+try:-এর ভেতরে কী এরর উঠতে পারে
+
+except ValueError: এর মধ্যে কোনটা ধরবে আর কোনটা ধরবে না
+
+except ValueError:-এর নিচে (ব্লকের ভেতরে) কোনো এরর উঠলে কী হবে
+
+১. try:-এর ভেতরে কী কী এরর উঠতে পারে?
+ValueError: float("abc"), float(""), float("12..3") দিলে উঠে।
+
+KeyboardInterrupt: ইউজার input() চলাকালীন Ctrl+C চাপলে উঠে।
+
+EOFError: ইনপুট স্ট্রিম হঠাৎ শেষ হয়ে গেলে (যেমন Ctrl+D / Ctrl+Z বা পাইপড ইনপুট শেষ হলে) উঠে।
+
+OverflowError: float রূপান্তর বা হিসাবের সীমা ছাড়ালে (খুব বিরল, সাধারণত inf হয়)।
+
+TypeError: সরাসরি float()-এ None বা list পাস করলে উঠে (তবে input() সবসময় str দেয়, তাই এই কোডে সাধারণত ওঠে না)।
+
+নোট: SyntaxError বা IndentationError try:-এর ভেতরে থাকলেও ধরা পড়ে না, কারণ কোড চালানোর আগেই (compile/parse সময়) আটকে যায়।
+
+২. except ValueError: কোনটা ধরবে আর কোনটা ধরবে না?
+ধরবে: শুধু ValueError (এবং এর subclass হলে)—যেমন "abc", "", "3,5", "$10"।
+
+ধরবে না:
+
+KeyboardInterrupt (Ctrl+C)
+
+EOFError
+
+ZeroDivisionError (এই কোডে ভাগ নেই, থাকলেও ধরত না)
+
+MemoryError, SystemExit
+
+"inf", "-inf", "nan" (এগুলো এররই না, বৈধ float হিসেবে ঢুকে যায়)
+
+৩. except ValueError:-এর নিচে (print("Please enter valid number only!")-এর জায়গায়) কী এরর উঠতে পারে?
+
+except ব্লক তখনই চলে যখন try:-এর ভেতরে ValueError ঘটে। এই ব্লকের ভেতরে নিজেও এরর উঠতে পারে—কিন্তু নিজের except সেটাকে ধরবে না (প্রোগ্রাম ক্র্যাশ করবে):
+
+নিজের ব্লকের ভেতরে যেসব এরর উঠতে পারে:
+
+NameError: ভুল ভেরিয়েবল নাম লিখলে (যেমন print(msg) যেখানে msg নেই)।
+
+TypeError: যেমন print("err" + 1) বা ভুল ফরম্যাটিং দিলে।
+
+UnicodeEncodeError / OSError: টার্মিনাল/আউটপুট স্ট্রিমে লেখা না গেলে (খুব বিরল)।
+
+KeyboardInterrupt / SystemExit: প্রিন্ট/আউটপুট চলাকালীন ইন্টারাপ্ট হলে।
+
+ভুল ধারণা পরিষ্কার করা: except ValueError:-এর নিচে print(...) চলার সময় যদি কোনো NameError বা TypeError হয়, 
+তাহলে এই except ValueError: সেটাকে ধরবে না—কারণ except শুধু try: ব্লকের এরর ধরে, নিজের ভেতরের এরর নয়।
+
+
+নোট করার এক লাইন
+try:-এর ভেতরে ValueError উঠলেই except ValueError: ধরে (KeyboardInterrupt/EOFError ধরে না); আর except-এর ভেতরে নিজেই এরর উঠলে সেটা আর ধরা পড়ে না।
+
+
+
+num1 = float(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+
+result = num1 + num2
+if result.is_integer():
+    print("The result is:", int(result))
+else:
+    print("The result is:", result)
+
+এই কোডটির কাজ হলো ইউজার থেকে দুটি সংখ্যা (পূর্ণসংখ্যা বা দশমিক—যেকোনোটি) নিয়ে যোগ করা, এবং
+যোগফল পূর্ণসংখ্যা হলে .0 বাদ দিয়ে পূর্ণসংখ্যা হিসেবে প্রিন্ট করা; আর দশমিক থাকলে যেমন আছে তেমনই প্রিন্ট করা।
+
+
+num1 = float(input(...)) ও num2 = float(input(...)) — ইনপুট স্ট্রিংকে float-এ রূপান্তর করে (যেমন 3 → 3.0, 2.5 → 2.5)।
+
+result = num1 + num2 — দুটো যোগ করে result-এ রাখে।
+
+if result.is_integer(): — result-এর দশমিকের পর কি শুধু 0 আছে?
+
+থাকলে (True): int(result) দিয়ে পূর্ণসংখ্যা বানিয়ে প্রিন্ট করে।
+
+না থাকলে (False): else অংশে গিয়ে দশমিকসহ result প্রিন্ট করে।
+
+
+উদাহরণ আউটপুট:
+
+ইনপুট: 5 এবং 5 → result = 10.0 → is_integer() সত্য → The result is: 10
+
+ইনপুট: 3.5 এবং 2 → result = 5.5 → is_integer() মিথ্যা → The result is: 5.5
+
+ইনপুট: 2.5 এবং 2.5 → result = 5.0 → is_integer() সত্য → The result is: 5
+
+
+ছোট্ট সতর্কতা;
+
+ইউজার সংখ্যা না লিখে "abc" দিলে float()-এ ValueError আসবে।
+
+খুব বড় দশমিক সংখ্যায় floating-point precision-এর কারণে মাঝে মাঝে হিসাব সূক্ষ্মভাবে বদলাতে পারে (আর্থিক বা নিখুঁত হিসাবের জন্য Decimal নিরাপদ)।
+
+নোট করার এক লাইন:
+
+float() দিয়ে ইনপুট নিয়ে যোগ করার পর result.is_integer() সত্য হলে .0 ছেঁটে পূর্ণসংখ্যা দেখায়, নইলে দশমিকসহ দেখায়।
+
 
 
 
@@ -110,6 +279,33 @@ first_name = 'Mohammad'
 last_name = "Abdullah"
 
 print(f"Full-Name: {first_name + " " + last_name}")
+
+
+
+first_name = "Mohammad"
+
+full_Name = first_name += "Abdullah"
+
+print(full_Name)
+
+
+আগে first_name আপডেট করে তারপর full_name-এ নিতে চাইলে:
+
+first_name = "Mohammad"
+last_name = "Abdullah"
+
+first_name += " " + last_name
+full_name = first_name
+print(full_name)  # Mohammad Abdullah
+
+
+Python 3.8+-এ walrus operator (:=) দিয়ে এক লাইনে চাইলে (যদিও পঠনযোগ্যতার জন্য আলাদা লাইনই ভালো):
+
+first_name = "Mohammad"
+full_name = (first_name := first_name + " Abdullah")
+print(full_name)  # Mohammad Abdullah
+
+(খেয়াল করুন: কোডে last_name = "Abdullah" থাকলেও +=-এর পর "Abdullah" হার্ডকোড করা ছিল—মাঝখানে স্পেসও ছিল না।)
 
 
 
