@@ -3640,6 +3640,58 @@ del: এটি ডিলিট করে পজিশন বা ইডেক্�
 remove: এটি ডিলিট করে সরাসরি ভ্যালু বা নাম ধরে (যেমন: fruits.remove("banana") মানে যেখানেই "banana" পাও, তাকে ডিলিট করে দাও)।
 
 
+সরাসরি remove() দিলে কী হয়? (ValueError)
+
+
+fruits = ["apple", "banana", "mango", "orange"]
+
+# "grape" লিস্টে নেই -> প্রোগ্রাম এখানেই ক্র্যাশ করবে
+fruits.remove("grape")
+# ValueError: list.remove(x): x not in list
+
+
+নিরাপদ উপায়: if ... in চেক করে remove()
+
+fruits = ["apple", "banana", "mango", "orange"]
+target = "grape"
+
+if target in fruits:
+    fruits.remove(target)
+    print(f"'{target}' মুছে ফেলা হয়েছে।")
+else:
+    print(f"'{target}' লিস্টে নেই, তাই কিছু মোছা হয়নি।")
+
+print(fruits)
+# ['apple', 'banana', 'mango', 'orange']
+
+
+
+বিকল্প নিরাপদ উপায়: try ... except ValueError
+বড় লিস্টে (যেখানে দুবার স্ক্যান না করে একবারেই চেষ্টা করতে চান) বা API/ইনপুট হ্যান্ডলিংয়ে এটাও খুব পরিষ্কার:
+
+
+fruits = ["apple", "banana", "mango", "orange"]
+target = "banana"
+
+try:
+    fruits.remove(target)
+    print("Removed:", fruits)
+except ValueError:
+    print(f"{target} was not in the list.")
+
+
+
+সবগুলো "banana" মুছে ফেলতে চাইলে
+remove() শুধু প্রথম মিলটা মোছে; সবগুলো বাদ দিতে চাইলে list comprehension সবচেয়ে নিরাপদ (এখানে ValueError-এর ঝামেলাই থাকে না):
+
+fruits = ["apple", "banana", "mango", "banana", "orange"]
+fruits = [item for item in fruits if item != "banana"]
+print(fruits)
+# ['apple', 'mango', 'orange']
+
+
+
+
     
 • pop([i]): নির্দিষ্ট ইনডেক্স i-এর উপাদান মুছে ফেলে এবং সেটা রিটার্ন করে। ইনডেক্স না দিলে একদম শেষের উপাদানটি ডিলিট করে।
 	• উদাহরণ: my_list.pop() অথবা my_list.pop(2)
@@ -3652,6 +3704,47 @@ removed_item = fruits.pop(1)
 
 print(removed_item)  # আউটপুট: banana (এটি ডিলিট হয়ে যাওয়ার পরও আমরা ধরে রেখেছি!)
 print(fruits)        # আউটপুট: ['apple', 'mango', 'orange']
+
+
+
+fruits = ['apple', 'mango', 'orange', 'banana']
+
+kk = fruits.pop(0)
+
+print(fruits)
+
+print(kk)
+
+
+pop(0)-এর কাজই হলো ওই উপাদানটি লিস্ট থেকে permanently মুছে ফেলা এবং মুছে ফেলা মানটি kk-তে দিয়ে দেওয়া। যদি চান kk প্রথম উপাদানটি ধরে রাখুক, 
+কিন্তু fruits লিস্ট একদম অক্ষত (unchanged) থাকুক, তবে pop() ব্যবহার করা যাবে না।
+
+
+fruits = ['apple', 'mango', 'orange', 'banana']
+
+kk = fruits.pop(0)
+
+print(fruits)  # ['mango', 'orange', 'banana']  <-- 'apple' স্থায়ীভাবে চলে গেছে
+print(kk)      # apple
+
+
+
+
+নতুন লিস্টে "বাদ দেওয়া"-র মতো ফল চাইলে (copy + pop):
+মূল fruits অক্ষত রেখে আলাদা একটি লিস্টে কাটছাঁট করতে চাইলে আগে .copy() বা slicing [:]:
+
+
+fruits = ['apple', 'mango', 'orange', 'banana']
+
+remaining = fruits.copy()
+kk = remaining.pop(0)
+
+print(fruits)     # ['apple', 'mango', 'orange', 'banana']  (আসলটা ঠিক আছে)
+print(remaining)  # ['mango', 'orange', 'banana']
+print(kk)         # apple
+
+
+
 
 
 
@@ -3668,7 +3761,7 @@ print(fruits)      # আউটপুট: ['apple', 'banana', 'mango']
 
 
 
-একটিভ টাস্কের লিস্ট থেকে শেষের কাজটি শেষ হয়ে গেছে, এখন সেটিকে আপনি "কমপ্লিটেড" লিস্টে পাঠাতে:
+একটিভ টাস্কের লিস্ট থেকে শেষের কাজটি শেষ হয়ে গেছে, এখন সেটিকে "কমপ্লিটেড" লিস্টে পাঠাতে:
 
 active_tasks = ["Fix Bug", "Write Documentation", "Deploy Server"]
 
@@ -3686,6 +3779,19 @@ print(history_list)    # আউটপুট: ['Deploy Server']
 
 
 
+active_tasks = ["Fix Bug", "Write Documentation", "Deploy Server"]
+
+completed_task = active_tasks.pop()
+
+print(active_tasks)  ['Fix Bug', 'Write Documentation']
+
+print(completed_task) Deploy Server
+
+
+
+
+
+
 কন্ডিশন চেক করা (Conditional Logic)
 পপ করা আইটেমটি কী ছিল, তা দেখে আপনি কন্ডিশন দিতে পারেন:
 
@@ -3696,6 +3802,14 @@ last_item = cart.pop()
 
 if last_item == "Keyboard":
     print("Keyboard-এর স্টক আপডেট করা হয়েছে।")
+
+
+cart = ["Laptop", "Mouse", "Keyboard"]
+
+last_item = cart.pop()
+
+if last_item == "Keyboard":
+  print("Keybord Stock Update")
 
 
 ব্রাউজারের Undo / Redo সিস্টেম (Stack / LIFO Logic)
